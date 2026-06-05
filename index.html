@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="sun">&#9728;&#65039;</span>
+        <span class="moon">&#127769;</span>
+    </button>
+    <div class="container">
+        <section class="greeting-section card">
+            <div class="greeting-left">
+                <div class="time-display" id="timeDisplay"></div>
+                <div class="date-display" id="dateDisplay"></div>
+            </div>
+            <div class="greeting-right">
+                <div class="greeting" id="greeting"></div>
+                <div class="name-input-wrapper">
+                    <span class="input-icon">&#9999;&#65039;</span>
+                    <input type="text" id="nameInput" placeholder="Enter your name..." maxlength="20">
+                </div>
+            </div>
+        </section>
+        <div class="main-grid">
+            <section class="timer-section card">
+                <div class="section-header">
+                    <span class="section-icon">&#9201;&#65039;</span>
+                    <h2>Focus Timer</h2>
+                </div>
+                <div class="timer-ring-wrapper">
+                    <svg class="timer-ring" viewBox="0 0 200 200" aria-hidden="true">
+                        <circle class="ring-track" cx="100" cy="100" r="88"/>
+                        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"/>
+                    </svg>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                </div>
+                <div class="timer-settings">
+                    <input type="number" id="timerDuration" min="1" max="120" value="25" aria-label="Timer duration in minutes">
+                    <span class="unit-label">min</span>
+                    <button id="setDuration" class="btn-ghost">Set</button>
+                </div>
+                <div class="timer-controls">
+                    <button id="startTimer" class="btn-primary btn-icon">&#9654; Start</button>
+                    <button id="stopTimer" class="btn-outline btn-icon">&#9646;&#9646; Pause</button>
+                    <button id="resetTimer" class="btn-outline btn-icon">&#8635; Reset</button>
+                </div>
+            </section>
+            <section class="todo-section card">
+                <div class="section-header">
+                    <span class="section-icon">&#9989;</span>
+                    <h2>To-Do List</h2>
+                    <div class="todo-stats" id="todoStats"></div>
+                </div>
+                <div class="todo-input-wrapper">
+                    <input type="text" id="todoInput" placeholder="What needs to be done?" maxlength="100">
+                    <button id="addTodo" class="btn-primary">+ Add</button>
+                </div>
+                <div class="sort-controls">
+                    <span class="sort-label">Sort:</span>
+                    <div class="sort-buttons">
+                        <button class="sort-btn active" data-sort="default">All</button>
+                        <button class="sort-btn" data-sort="pending">Pending</button>
+                        <button class="sort-btn" data-sort="completed">Done</button>
+                    </div>
+                </div>
+                <ul class="todo-list" id="todoList"></ul>
+            </section>
+        </div>
+        <section class="links-section card">
+            <div class="section-header">
+                <span class="section-icon">&#128279;</span>
+                <h2>Quick Links</h2>
+            </div>
+            <div class="link-input-wrapper">
+                <input type="text" id="linkName" placeholder="Name" maxlength="30">
+                <input type="url" id="linkUrl" placeholder="https://example.com">
+                <button id="addLink" class="btn-primary">+ Add</button>
+            </div>
+            <div class="links-container" id="linksContainer"></div>
+        </section>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
